@@ -1,0 +1,344 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\ld}{\underline{d}}
+
+\title{Perfectly spanning unimodular eigenvectors without hereditary frequent hypercyclicity}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct a bounded operator on complex $\ell^2$ whose unimodular eigenvectors are perfectly spanning and which is
+not hereditarily frequently hypercyclic, even in the weak sense: there is a set $A$ of positive integers with lower
+density at least $1/4$ along which no orbit visits every nonempty open set with positive lower density. This answers
+Question 9.22 of Bayart, Grivaux, Matheron and Menet in the negative. The operator is chaotic and frequently
+hypercyclic but not topologically mixing.
+\end{abstract}
+
+\noindent 2020 Mathematics Subject Classification: 47A16, 47B37.
+
+\noindent Keywords: frequently hypercyclic operators, hereditary frequent hypercyclicity, unimodular eigenvectors,
+perfectly spanning eigenvectors, lower density.
+
+\section{Introduction}
+
+Let $X$ be a separable complex Banach space and $T$ a bounded operator on $X$. For $E\subset\N=\{1,2,\ldots\}$ write
+$\ld(E)=\liminf_{N\to\infty}|E\cap[1,N]|/N$ for the lower density, and for $x\in X$ and an open set $W\subset X$ write
+$N_T(x,W)=\{n\in\N:T^nx\in W\}$. A vector $x$ is frequently hypercyclic for $T$ if $\ld(N_T(x,W))>0$ for every
+nonempty open set $W$. Bayart, Grivaux, Matheron and Menet \cite[Definition~1.2]{BGMM} call $T$ hereditarily
+frequently hypercyclic if for every countable family of nonempty open sets $W_i$ and sets $A_i\subset\N$ with
+$\ld(A_i)>0$ there is an $x\in X$ with $\ld(N_T(x,W_i)\cap A_i)>0$ for every $i$. Given $A$ with $\ld(A)>0$, the
+operator is frequently hypercyclic along $A$ \cite[Definition~5.1]{BGMM} if some $x$ satisfies
+$\ld(N_T(x,W)\cap A)>0$ for every nonempty open set $W$, and $T$ is hereditarily frequently hypercyclic in the weak
+sense \cite[Section~9.1]{BGMM} if it is frequently hypercyclic along every set of positive lower density. The weak
+form follows from the strong one.
+
+Unimodular eigenvectors are the main source of frequent hypercyclicity. Write $\T=\{z\in\C:|z|=1\}$. The
+$\T$-eigenvectors of $T$ are perfectly spanning if for every countable set $D\subset\T$ the eigenvectors of $T$ with
+eigenvalues in $\T\setminus D$ span a dense subspace of $X$. Grivaux and Matheron \cite[Proposition~6.1]{GM14} show
+that this is equivalent to the eigenvectors being $\sigma$-spanning for some continuous probability measure $\sigma$
+on $\T$. Grivaux \cite{Gri11} proved that an operator with perfectly spanning unimodular eigenvectors is frequently
+hypercyclic, and Bayart and Matheron \cite{BM16} showed that it admits a Gaussian invariant measure with full support
+with respect to which it is weakly mixing. Bayart, Grivaux, Matheron and Menet proved that perfect spanning gives the
+upper-density version of hereditary frequent hypercyclicity \cite[Theorem~3.20]{BGMM}. When the eigenvectors are
+spanning with respect to Lebesgue measure on $\T$ and $X$ has type $2$ (or $X$ has type $p\in[1,2)$ and the eigenvector
+fields satisfy a H\"older condition), their Theorem~3.1 gives hereditary frequent hypercyclicity itself. They asked
+whether perfect spanning alone suffices \cite[Question~9.22]{BGMM}. In the other direction they gave, for each
+$1\le p<\infty$, a chaotic frequently hypercyclic operator on $\ell^p$ that is not frequently hypercyclic along some
+set of positive lower density \cite[Theorem~5.2]{BGMM}, through a criterion based on exact periodicity on initial
+coordinate subspaces \cite[Theorem~5.3]{BGMM}.
+
+\begin{theorem}\label{thm:main}
+On $X=\ell^2(\{0,1,2,\ldots\})$ there is a bounded operator $T$ whose $\T$-eigenvectors are perfectly spanning, and a
+set $A\subset\N$ with $|A\cap[1,N]|\ge N/4$ for every $N\ge1$, with the following property. Let
+$U=\{x\in X:|x_0|<1/2\}$ and $V=\{x\in X:|x_0|>3/2\}$. For every $x\in X$, at least one of
+$\ld(N_T(x,U)\cap A)$ and $\ld(N_T(x,V)\cap A)$ is zero. In particular $T$ is not frequently hypercyclic along $A$, and
+$T$ is not hereditarily frequently hypercyclic, even in the weak sense.
+\end{theorem}
+
+Theorem~\ref{thm:main} is proved in Section~\ref{sec:proof}. It answers \cite[Question~9.22]{BGMM} in the negative.
+Since $\ell^2$ has type $2$, Theorem~3.1 of \cite{BGMM}
+shows that the eigenvectors of our operator are not spanning with respect to Lebesgue measure; the theorem therefore
+separates the hypotheses of \cite[Theorem~3.1]{BGMM} and \cite[Theorem~3.20]{BGMM}.
+
+The operator is upper triangular: a diagonal of roots of unity plus rank-one columns with rapidly decreasing norms,
+with finitely supported eigenvectors arranged along a tree, in the manner of the construction of Eisner and Grivaux
+\cite[Section~2.2]{EG}. Perfect spanning then follows from a criterion of Grivaux \cite[Theorem~4.2]{Gri11}. The
+column norms decrease fast enough that the operator satisfies the hypotheses of \cite[Theorem~5.3]{BGMM}, so
+failure of hereditary frequent hypercyclicity also follows from that theorem; we give the direct argument, which
+produces the explicit sets $U$, $V$ and $A$. What is new is that an operator with perfectly spanning eigenvectors can
+satisfy these hypotheses. The operator is also chaotic and frequently hypercyclic, but not topologically mixing
+(Remark~\ref{rem:chaos}).
+
+Several other questions of \cite[Section~9]{BGMM} have been answered. He constructed a hereditarily frequently
+hypercyclic operator whose only periodic point is zero \cite{He918} (Question~9.18), and a chaotic, uniformly rigid,
+hereditarily frequently hypercyclic operator \cite{He920} (Question~9.20). The author answered Questions~9.8
+\cite{Sh98} and~9.17 \cite{Sh917}, and constructed chaotic hereditarily frequently hypercyclic operators on every
+space with an unconditional Schauder decomposition \cite{ShUSD}. In \cite{Shmix} the author showed that hereditary
+upper frequent hypercyclicity along a fixed set coincides with its weak form, and gave a chaotic, topologically mixing,
+frequently hypercyclic operator on $\ell^1$ that is not hereditarily frequently hypercyclic.
+
+\section{The operator}\label{sec:op}
+
+Let $(e_j)_{j\ge0}$ be the canonical orthonormal basis of $X$, write $x_j$ for the $j$-th coordinate of $x\in X$, and
+put $\ell(x)=x_0$ and $E_k=\operatorname{span}(e_0,\ldots,e_k)$. For $j\ge1$ let $p(j)$ be the exponent of $2$ in $j$.
+Then $p(j)<j$, and each $i\ge0$ is $p(j)$ for the infinitely many $j=2^i(2m+1)$, $m\ge0$.
+
+We choose by induction on $j\ge0$ roots of unity $\lambda_j$, vectors $u_j\in E_j$, numbers $a_j>0$ (for $j\ge1$),
+$b_j>0$ and integers $q_j\ge1$ and $H_j\ge0$. Put $\lambda_0=1$, $u_0=e_0$, $b_0=1$, $q_0=1$ and $H_0=0$. At stage
+$j\ge1$ let $i=p(j)$ and choose $a_j>0$ with $a_j\nn{u_i}\le b_{j-1}/2$. Roots of unity are dense in $\T$, so we may
+choose a root of unity $\lambda_j\notin\{\lambda_0,\ldots,\lambda_{j-1}\}$ with
+\begin{equation}\label{eq:close}
+0<|\lambda_j-\lambda_i|<a_j2^{-j},
+\end{equation}
+and we set
+\[
+u_j=u_i+\frac{\lambda_j-\lambda_i}{a_j}\,e_j .
+\]
+Let $q_j>H_{j-1}$ be a common multiple of the orders of $\lambda_0,\ldots,\lambda_j$, and put
+\[
+H_j=q_j\,(j+1)^{2^{q_j}},\qquad b_j=\min\Bigl\{\frac{b_{j-1}}2,\ \frac1{4jH_j2^{H_j-1}}\Bigr\}.
+\]
+Then $q_1<q_2<\cdots$ and $H_{j-1}<q_j\le H_j$.
+
+Let $D$ be the diagonal operator $De_j=\lambda_je_j$, and for $j\ge1$ let $L_jx=a_jx_j\,u_{p(j)}$. Then
+$\nn{L_j}=a_j\nn{u_{p(j)}}\le b_{j-1}/2$ and $b_j\le b_{j-1}/2$, so $\sum_{j>k}\nn{L_j}\le b_k$ for every $k\ge0$. Put
+\[
+T=D+\sum_{j\ge1}L_j,\qquad S_k=D+\sum_{j=1}^kL_j\quad(k\ge1).
+\]
+The series converges in operator norm, $\nn{T}\le1+b_0=2$, $\nn{S_k}\le2$ and $\nn{T-S_k}\le b_k$.
+
+\begin{lemma}\label{lem:eig}
+$Tu_j=\lambda_ju_j$ for every $j\ge0$, and the $\T$-eigenvectors of $T$ are perfectly spanning.
+\end{lemma}
+
+\begin{proof}
+We have $Te_0=e_0$ and $Te_j=\lambda_je_j+a_ju_{p(j)}$ for $j\ge1$. If $Tu_i=\lambda_iu_i$ and $i=p(j)$, then
+\[
+Tu_j=\lambda_iu_i+\frac{\lambda_j-\lambda_i}{a_j}\bigl(\lambda_je_j+a_ju_i\bigr)
+=\lambda_j\Bigl(u_i+\frac{\lambda_j-\lambda_i}{a_j}e_j\Bigr)=\lambda_ju_j,
+\]
+so the first claim follows by induction on $j$. We check the three conditions of \cite[Theorem~4.2]{Gri11}. The
+eigenvalues $\lambda_j$ are unimodular and pairwise distinct. The coefficient of $e_j$ in $u_j$ is nonzero by
+\eqref{eq:close} and $u_{p(j)}\in E_{j-1}$, so $u_0,\ldots,u_k$ is a basis of $E_k$, and the span of all $u_j$ is
+dense in $X$. Finally, for $i\ge0$ and every $j$ with $p(j)=i$, \eqref{eq:close} gives
+$\nn{u_j-u_i}=|\lambda_j-\lambda_i|/a_j<2^{-j}$; these $j$ are unbounded, so every $u_i$ is a limit of eigenvectors
+$u_j$ with $j\ne i$. By \cite[Theorem~4.2]{Gri11} the $\T$-eigenvectors of $T$ are perfectly spanning.
+\end{proof}
+
+\begin{lemma}\label{lem:per}
+Let $k\ge1$ and $x\in X$. The sequence $n\mapsto\ell(S_k^nx)$, $n\ge0$, is periodic with period $q_k$, and
+\begin{equation}\label{eq:power}
+|\ell(T^nx)-\ell(S_k^nx)|\le\frac{\nn x}{4k}\qquad(0\le n\le H_k).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $j\le k$ we have $S_ke_j=Te_j\in E_k$, and for $m>k$ we have $S_ke_m=\lambda_me_m$. Hence $E_k$ and $E_k^\perp$
+are invariant under $S_k$, and $S_ku_j=Tu_j=\lambda_ju_j$ for $j\le k$. Since $u_0,\ldots,u_k$ is a basis of $E_k$
+and $\lambda_j^{q_k}=1$ for $j\le k$, the power $S_k^{q_k}$ is the identity on $E_k$. As $\ell$ vanishes on
+$E_k^\perp$, $\ell(S_k^nx)=\ell(S_k^nP_kx)$, where $P_k$ is the orthogonal projection onto $E_k$, and this is periodic
+with period $q_k$. For $n=0$ both sides of \eqref{eq:power} vanish. For $1\le n\le H_k$,
+\[
+\nn{T^n-S_k^n}\le\sum_{r=0}^{n-1}\nn{T^{n-1-r}(T-S_k)S_k^r}\le n2^{n-1}b_k\le H_k2^{H_k-1}b_k\le\frac1{4k},
+\]
+and $|\ell(y)|\le\nn y$ for every $y$.
+\end{proof}
+
+The operator satisfies the hypotheses of \cite[Theorem~5.3]{BGMM} with $K_k=k+1$ and $J_k=q_k$: the space $E_k$ is
+$T$-invariant and $T^{q_k}$ is the identity on it, and for $0\le n\le(k+1)^{2^{q_k}}q_k=H_k$ and $x\in X$ one has
+$\nn{P_kT^n(I-P_k)x}=\nn{P_k(T^n-S_k^n)(I-P_k)x}\le\nn{(I-P_k)x}$, since $S_k$ leaves $E_k^\perp$ invariant.
+
+\section{The set of times}\label{sec:A}
+
+Fix $k\ge1$. Let $F_{k,1},\ldots,F_{k,c_k}$ be the subsets $F\subset\{0,1,\ldots,q_k-1\}$ with $|F|\ge q_k/2$, so
+$c_k\le2^{q_k}$. Put $M_0=0$ and $M_k=(k+1)^{c_k}q_k$. Then $M_k\le H_k<q_{k+1}$, so the intervals $(M_{k-1},M_k]$,
+$k\ge1$, partition $\N$. Each of them is the union of $(M_{k-1},q_k]$ and the blocks
+\[
+B_{k,j}=\bigl((k+1)^{j-1}q_k,\ (k+1)^jq_k\bigr],\qquad1\le j\le c_k .
+\]
+Let $A$ contain every integer of $(M_{k-1},q_k]$, and, for $1\le j\le c_k$, the integers $n\in B_{k,j}$ whose residue
+modulo $q_k$ lies in $F_{k,j}$.
+
+\begin{lemma}\label{lem:dens}
+$|A\cap[1,N]|\ge N/4$ for every $N\ge1$.
+\end{lemma}
+
+\begin{proof}
+Write $a(N)=|A\cap[1,N]|$. We show by induction on $k$ that $a(N)\ge N/2$ when $N=M_{k-1}$, when
+$M_{k-1}<N\le q_k$, and when $N$ is a multiple of $q_k$ in $[q_k,M_k]$. For $N=M_0=0$ there is nothing to prove.
+If $a(M_{k-1})\ge M_{k-1}/2$ and $M_{k-1}<N\le q_k$, then $a(N)\ge M_{k-1}/2+(N-M_{k-1})\ge N/2$. Each block
+$B_{k,j}$ starts and ends at a multiple of $q_k$, and every interval $(mq_k,(m+1)q_k]$ contained in it contains
+exactly one integer of each residue class modulo $q_k$, hence at least $q_k/2$ elements of $A$. So $a(N)\ge N/2$ at
+every multiple of $q_k$ in $[q_k,M_k]$, in particular at $M_k$. Finally, if $N\in(q_k,M_k]$ is arbitrary, let $B$ be
+the largest multiple of $q_k$ with $B\le N$. Then $B\ge q_k$, $N<B+q_k\le2B$ and $a(N)\ge a(B)\ge B/2>N/4$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+Let $T$ be the operator of Section~\ref{sec:op} and $A$ the set of Section~\ref{sec:A}. By Lemma~\ref{lem:eig} the
+$\T$-eigenvectors of $T$ are perfectly spanning, and Lemma~\ref{lem:dens} gives the density of $A$. The sets $U$ and
+$V$ are open and nonempty, since $0\in U$ and $2e_0\in V$.
+
+Fix $x\in X$ and an integer $k\ge\max(1,\nn x)$. By Lemma~\ref{lem:per}, $s(n)=\ell(S_k^nx)$ depends only on $n$
+modulo $q_k$. Let $G=\{r\in\{0,\ldots,q_k-1\}:|s(r)|\ge1\}$. One of $G$ and its complement in $\{0,\ldots,q_k-1\}$
+has at least $q_k/2$ elements, so it equals $F_{k,j}$ for some $j$. Every $n\in A\cap B_{k,j}$ satisfies
+$1\le n\le M_k\le H_k$ and has its residue modulo $q_k$ in $F_{k,j}$, and $\nn x/(4k)\le1/4$. If $F_{k,j}=G$, then
+by \eqref{eq:power} $|\ell(T^nx)|\ge1-1/4>1/2$, so $T^nx\notin U$; put $W_k=U$. Otherwise
+$|\ell(T^nx)|<1+1/4<3/2$, so $T^nx\notin V$; put $W_k=V$. In both cases $N_T(x,W_k)\cap A\cap B_{k,j}$ is empty, and
+with $N=(k+1)^jq_k$ we get
+\[
+|N_T(x,W_k)\cap A\cap[1,N]|\le(k+1)^{j-1}q_k=\frac N{k+1}.
+\]
+One of $U$ and $V$ equals $W_k$ for infinitely many $k$, and the corresponding $N$ is at least $q_k$, which tends to
+infinity. For that set $W$ we obtain $\ld(N_T(x,W)\cap A)=0$.
+
+Hence no $x$ satisfies $\ld(N_T(x,W)\cap A)>0$ for every nonempty open set $W$: $T$ is not frequently hypercyclic
+along $A$, which has positive lower density. So $T$ is not hereditarily frequently hypercyclic in the weak sense,
+and a fortiori not hereditarily frequently hypercyclic. \qed
+
+\begin{remark}\label{rem:chaos}
+The operator $T$ is chaotic and frequently hypercyclic but not topologically mixing. It is frequently hypercyclic by
+\cite{Gri11}. Its eigenvalues $\lambda_j$ are roots of unity and the eigenvectors $u_j$ span a dense subspace, so its
+periodic points are dense. Since $\ell(S_k^{q_k}x)=\ell(x)$, the estimate \eqref{eq:power} gives
+$|\ell(T^{q_k}x)-\ell(x)|\le\nn{x}/(4k)$ for $k\ge1$. Hence no $x$ with $\nn{x}<1/4$ satisfies $T^{q_k}x\in V$, while
+$q_k\to\infty$.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item Is an operator on a complex Banach space hereditarily frequently hypercyclic as soon as its $\T$-eigenvectors are
+spanning with respect to Lebesgue measure? This is raised in \cite[Section~3.8]{BGMM}, where it is proved under the
+geometric or H\"older assumptions of \cite[Theorem~3.1]{BGMM}. The operator above lies outside this question, since
+its eigenvectors are not Lebesgue-spanning. On a space without type $2$ an example of our kind is not excluded by
+\cite[Theorem~3.1]{BGMM}, but our proof gives no information about which measures $\sigma$ make the eigenvectors of
+$T$ $\sigma$-spanning, so it cannot decide the question.
+
+\item Is there a topologically mixing operator with perfectly spanning $\T$-eigenvectors that is not hereditarily
+frequently hypercyclic? The operator above is not mixing (Remark~\ref{rem:chaos}): the exact periodicity of $S_k$ on
+$E_k$ that drives the proof also forces returns of $\ell(T^nx)$ at the times $q_k$. The mixing example of \cite{Shmix}
+lives on $\ell^1$, and its relation to perfect spanning is not examined there.
+
+\item Let the $\T$-eigenvectors of $T$ be perfectly spanning and let $A\subset\N$ have bounded gaps. Is $T$
+frequently hypercyclic along $A$? The proof of Theorem~\ref{thm:main} needs every set of at least $q_k/2$ residues
+among the $F_{k,j}$, because the set $G$ of the proof, or its complement, can be any of them. Some of these sets leave
+out about $q_k/2$ consecutive residues, so the set $A$ has unbounded gaps.
+\end{enumerate}
+
+\section*{Code and data availability}
+The proofs use no computation; there is no code or data.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics; the author chose the
+project and its list of problems, from which Question~9.22 of \cite{BGMM} was taken. Four AI sessions worked on it,
+on 11--13 December 2026: two OpenAI Codex sessions (model gpt-6.2-sol, reasoning effort high) and two Claude Opus 5.5
+(Anthropic) sessions. The first Codex session proposed
+the operator, the set of times and the proof. In its notes it also observed that \cite[Theorem~4.2]{Gri11} gives
+perfect spanning directly and that the hypotheses of \cite[Theorem~5.3]{BGMM} hold. The second Codex session refereed
+the proof independently. The first Claude session checked the proof line by line. It also checked the citations and
+the hypotheses of the cited results against the sources. It wrote the present text, Remark~\ref{rem:chaos} and the
+open problems. The second Claude session read the final text independently and checked the proof and the conditions
+of \cite[Theorem~4.2]{Gri11} against the source. The question and the criterion of
+\cite[Theorem~5.3]{BGMM} are due to Bayart, Grivaux, Matheron and Menet \cite{BGMM}; the criterion for perfect spanning
+is due to Grivaux \cite{Gri11}; the triangular construction of eigenvectors follows Eisner and Grivaux \cite{EG}. What
+is new here is the operator of Section~\ref{sec:op}, Theorem~\ref{thm:main} and Remark~\ref{rem:chaos}. No proof
+assistant was used. The human author directed and authorized the final release of this paper, stands behind every
+mathematical claim, citation and any remaining error, and assumes full and sole scholarly responsibility.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\begin{thebibliography}{99}
+
+\bibitem{BGMM}
+F.~Bayart, S.~Grivaux, \'E.~Matheron and Q.~Menet, \emph{Hereditarily frequently hypercyclic operators and disjoint
+frequent hypercyclicity}, Ergodic Theory Dynam.\ Systems \textbf{45} (2025), no.~10, 3021--3072.
+\url{https://doi.org/10.1017/etds.2025.13}; arXiv:2409.07103. Numbered statements are cited from the arXiv version.
+
+\bibitem{BM16}
+F.~Bayart and \'E.~Matheron, \emph{Mixing operators and small subsets of the circle}, J.\ Reine Angew.\ Math.\
+\textbf{715} (2016), 75--123. \url{https://doi.org/10.1515/crelle-2014-0002}
+
+\bibitem{EG}
+T.~Eisner and S.~Grivaux, \emph{Hilbertian Jamison sequences and rigid dynamical systems}, J.\ Funct.\ Anal.\
+\textbf{261} (2011), no.~7, 2013--2052. \url{https://doi.org/10.1016/j.jfa.2011.06.001}; arXiv:1101.4553.
+
+\bibitem{Gri11}
+S.~Grivaux, \emph{A new class of frequently hypercyclic operators}, Indiana Univ.\ Math.\ J.\ \textbf{60} (2011),
+no.~4, 1177--1202. \url{https://doi.org/10.1512/iumj.2011.60.4350}; arXiv:1001.2026. Numbered statements are cited
+from the arXiv version.
+
+\bibitem{GM14}
+S.~Grivaux and \'E.~Matheron, \emph{Invariant measures for frequently hypercyclic operators}, Adv.\ Math.\
+\textbf{265} (2014), 371--427. \url{https://doi.org/10.1016/j.aim.2014.08.002}
+
+\bibitem{He918}
+Z.~He, \emph{A hereditarily frequently hypercyclic operator with only the zero periodic point}, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.24767639}
+
+\bibitem{He920}
+Z.~He, \emph{A uniformly rigid chaotic operator with hereditary frequent hypercyclicity}, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.24799184}
+
+\bibitem{Sh98}
+Y.~Shmalo, \emph{Hereditary lower-density transitivity without hereditary frequent hypercyclicity}, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.25094508}
+
+\bibitem{Sh917}
+Y.~Shmalo, \emph{Hereditary frequent hypercyclicity need not imply hereditary upper frequent hypercyclicity}, Zenodo,
+2026. \url{https://doi.org/10.5281/zenodo.25145191}
+
+\bibitem{Shmix}
+Y.~Shmalo, \emph{Upper density along a prescribed set, ergodic measures and mixing in hereditary frequent
+hypercyclicity}, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.25109065}
+
+\bibitem{ShUSD}
+Y.~Shmalo, \emph{Hereditarily frequently hypercyclic operators on spaces with an unconditional Schauder
+decomposition}, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.25093067}
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}
+
+\end{document}
