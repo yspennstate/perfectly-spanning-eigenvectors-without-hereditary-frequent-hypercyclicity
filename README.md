@@ -3,6 +3,8 @@
 Yitzchak Shmalo, Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and
 Engineering, The Hebrew University of Jerusalem.
 
+DOI: [10.5281/zenodo.25157197](https://doi.org/10.5281/zenodo.25157197)
+
 ## Abstract
 
 We construct a bounded operator on complex l^2 whose unimodular eigenvectors are perfectly spanning and which is not
