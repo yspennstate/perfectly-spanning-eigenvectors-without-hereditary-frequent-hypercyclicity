@@ -27,9 +27,11 @@ Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. 
 \begin{abstract}
 We construct a bounded operator on complex $\ell^2$ whose unimodular eigenvectors are perfectly spanning and which is
 not hereditarily frequently hypercyclic, even in the weak sense: there is a set $A$ of positive integers with lower
-density at least $1/4$ along which no orbit visits every nonempty open set with positive lower density. This answers
-Question 9.22 of Bayart, Grivaux, Matheron and Menet in the negative. The operator is chaotic and frequently
-hypercyclic but not topologically mixing.
+density at least $1/4$ along which no orbit visits every nonempty open set with positive lower density. Question 9.22
+of Bayart, Grivaux, Matheron and Menet was answered in the negative by Zhao with a restriction of the Kalisch operator;
+the operator here is of a different kind, upper triangular with finitely supported eigenvectors, and it satisfies the
+periodicity criterion of Bayart, Grivaux, Matheron and Menet. The operator is chaotic and frequently hypercyclic but
+not topologically mixing.
 \end{abstract}
 
 \noindent 2020 Mathematics Subject Classification: 47A16, 47B37.
@@ -73,7 +75,10 @@ $\ld(N_T(x,U)\cap A)$ and $\ld(N_T(x,V)\cap A)$ is zero. In particular $T$ is no
 $T$ is not hereditarily frequently hypercyclic, even in the weak sense.
 \end{theorem}
 
-Theorem~\ref{thm:main} is proved in Section~\ref{sec:proof}. It answers \cite[Question~9.22]{BGMM} in the negative.
+Theorem~\ref{thm:main} is proved in Section~\ref{sec:proof}. Zhao \cite{Zh} answered \cite[Question~9.22]{BGMM} in
+the negative: for a perfect compact set $E\subset[1/4,1/2]$ with dense rational points he finds a chaotic restriction
+$T_F$ of the Kalisch operator, an open ball $U$ and a set $A$ with $\ld(A)\ge1/2$ such that $\ld(A\cap N_{T_F}(x,U))=0$
+for every $x$ \cite[Theorem~1]{Zh}. Theorem~\ref{thm:main} gives a second negative answer by a different construction.
 Since $\ell^2$ has type $2$, Theorem~3.1 of \cite{BGMM}
 shows that the eigenvectors of our operator are not spanning with respect to Lebesgue measure; the theorem therefore
 separates the hypotheses of \cite[Theorem~3.1]{BGMM} and \cite[Theorem~3.20]{BGMM}.
@@ -87,7 +92,9 @@ produces the explicit sets $U$, $V$ and $A$. What is new is that an operator wit
 satisfy these hypotheses. The operator is also chaotic and frequently hypercyclic, but not topologically mixing
 (Remark~\ref{rem:chaos}).
 
-Several other questions of \cite[Section~9]{BGMM} have been answered. He constructed a hereditarily frequently
+Several other questions of \cite[Section~9]{BGMM} have been answered. Zhao's restricted Kalisch operators also give a
+chaotic, uniformly rigid, hereditarily frequently hypercyclic operator that is not mixing \cite[Theorem~1]{Zh}
+(Questions~9.16 and~9.20). He constructed a hereditarily frequently
 hypercyclic operator whose only periodic point is zero \cite{He918} (Question~9.18), and a chaotic, uniformly rigid,
 hereditarily frequently hypercyclic operator \cite{He920} (Question~9.20). The author answered Questions~9.8
 \cite{Sh98} and~9.17 \cite{Sh917}, and constructed chaotic hereditarily frequently hypercyclic operators on every
@@ -247,7 +254,8 @@ $\T$-eigenvectors fails to be frequently hypercyclic? Is there, for every $\delt
 with $\ld(A)\ge\delta$? In the proof of Theorem~\ref{thm:main} the set $A$ meets the block $B_{k,j}$ in the times
 whose residues lie in $F_{k,j}$, and the sets $F_{k,j}$ must include every set of at least $q_k/2$ residues: of $G$
 and its complement only one is known to have $q_k/2$ elements. A block with $|F_{k,j}|=\lceil q_k/2\rceil$ is $k$ times
-as long as everything before it, so the lower density of $A$ is at most $1/2$.
+as long as everything before it, so the lower density of $A$ is at most $1/2$. The set of Zhao \cite[Theorem~1]{Zh} has
+lower density at least $1/2$, so the question is whether $1/2$ can be exceeded.
 
 \end{enumerate}
 
@@ -257,7 +265,7 @@ The proofs use no computation; there is no code or data.
 \section*{Declaration of generative AI and AI-assisted technologies}
 This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
 project, its goals and its list of problems, and directed the work of the agents. The question is Question~9.22 of
-Bayart, Grivaux, Matheron and Menet \cite{BGMM}. The proof rests on their criterion \cite[Theorem~5.3]{BGMM}, on the
+Bayart, Grivaux, Matheron and Menet \cite{BGMM}, which Zhao \cite{Zh} answered first by a different construction. The proof rests on their criterion \cite[Theorem~5.3]{BGMM}, on the
 criterion of Grivaux for perfect spanning \cite[Theorem~4.2]{Gri11} and on the triangular construction of eigenvectors
 of Eisner and Grivaux \cite[Section~2.2]{EG}. Results known before this work are those cited; the operator of
 Section~\ref{sec:op}, Theorem~\ref{thm:main} and Remark~\ref{rem:chaos} are new.
@@ -337,6 +345,10 @@ hypercyclicity}, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.25109065}
 \bibitem{ShUSD}
 Y.~Shmalo, \emph{Hereditarily frequently hypercyclic operators on spaces with an unconditional Schauder
 decomposition}, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.25093067}
+
+\bibitem{Zh}
+G.~Zhao, \emph{Hereditary frequent hypercyclicity and spectral rigidity}, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.24925346}
 
 \bibitem{MathBrainRepo}
 Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
