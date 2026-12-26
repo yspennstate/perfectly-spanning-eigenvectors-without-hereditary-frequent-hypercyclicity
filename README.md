@@ -18,7 +18,7 @@ not topologically mixing.
 ## Files
 
 - `perfectly-spanning-eigenvectors-without-hereditary-frequent-hypercyclicity.tex`: LaTeX source.
-- `perfectly-spanning-eigenvectors-without-hereditary-frequent-hypercyclicity.pdf`: the paper.
+- [`perfectly-spanning-eigenvectors-without-hereditary-frequent-hypercyclicity.pdf`](perfectly-spanning-eigenvectors-without-hereditary-frequent-hypercyclicity.pdf): the paper.
 
 The proofs use no computation.
 
